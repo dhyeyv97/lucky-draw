@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lucky Draw Entry</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #020617;
+  color: white;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 32px;
+  margin-bottom: 30px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  font-size: 18px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+}
+
+button {
+  width: 100%;
+  padding: 16px;
+  font-size: 20px;
+  font-weight: bold;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  background: #22c55e;
+  color: #022c22;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.note {
+  font-size: 14px;
+  opacity: 0.7;
+  margin-top: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎉 Lucky Draw 🎉</h1>
+
+  <input 
+    type="number" 
+    id="giftNo" 
+    placeholder="Enter Gift Number (1–4)" 
+    min="1" 
+    inputmode="numeric"
+  >
+
+  <input 
+    type="text" 
+    id="couponNo" 
+    placeholder="Enter Coupon Number"
+  >
+
+  <button onclick="go()">Reveal Winner</button>
+
+  
+</div>
+
+<script>
+function go() {
+  const gift = document.getElementById("giftNo").value;
+  const coupon = document.getElementById("couponNo").value.trim();
+
+  if (!gift || !coupon) {
+    alert("Please enter both Gift Number and Coupon Number");
+    return;
+  }
+
+  window.location.href = `gift.html?gift=${gift}&coupon=${coupon}`;
+}
+</script>
+
+</body>
+</html>
